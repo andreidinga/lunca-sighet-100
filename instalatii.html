@@ -37,6 +37,13 @@ h2{font-size:24px;font-weight:600;letter-spacing:.005em}
 h3{font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-2)}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 [hidden]{display:none!important}
+/* in-vigoare v1 22.11.2026 */
+.stb{display:inline-block;font:700 11px/1.25 var(--f-d);letter-spacing:.05em;padding:3px 7px;border-radius:2px;margin:0 0 6px;text-transform:uppercase}
+.stb-v{background:var(--ok-bg);color:var(--ok)}.stb-w{background:var(--warn-bg);color:var(--warn)}.stb-x{background:var(--sunk);color:var(--ink-2)}.stb-n{background:var(--crit-bg);color:var(--crit)}
+figure.sheet.sup img{filter:grayscale(1);opacity:.5}
+.cur{border:2px solid var(--ok)!important}.cur .curh{margin:22px 0 10px}.cur .rule{background:var(--ok-bg);color:var(--ok);padding:10px 12px;font-weight:600;margin:10px 0 4px}
+details.hist{margin:30px 0}details.hist>summary{cursor:pointer;font:600 17px/1.35 var(--f-d);padding:14px 16px;background:var(--sunk);border:1px solid var(--rule);list-style:none}
+details.hist>summary::before{content:"▸ "}details.hist[open]>summary::before{content:"▾ "}
 
 /* title block */
 .band{background:var(--band);color:var(--on-band);padding-block:22px 16px}
@@ -393,7 +400,39 @@ td{padding:9px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
   let saved=null;try{saved=localStorage.getItem('lsh-lang')}catch(e){}
   const nav=(navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||'']).map(x=>String(x).toLowerCase());
   setLang(saved==='ro'||saved==='en'?saved:(nav.some(x=>x.startsWith('ro'))?'ro':'en'),false);
-  document.querySelectorAll('img[data-k]').forEach(i=>{i.src=IMG[i.dataset.k]});
+  /* IN-VIGOARE: lista ST se actualizează la fiecare planșă nouă */
+(function(){try{
+const ST={"II01":{"s":"v"},"II02":{"s":"v"},"II03":{"s":"v"},"IR01":{"s":"v"},"IR02":{"s":"v"},"SCH01":{"s":"w","ro":"fără revizie nouă — se citește cu II03 Rev.1","en":"no new revision — read with II03 Rev.1"},"VE_PAR":{"s":"v"},"VE_ETAJ":{"s":"v"},"V01":{"s":"x","by":"V01 export 08.10.2026"},"VREVIT":{"s":"x","by":"V01 / V02 export 08.10.2026"},"GOLURI25":{"s":"v"},"TRASEE":{"s":"v"},"DISTR22":{"s":"v"},"TRECERI":{"s":"v"},"STRAP0610":{"s":"w","ro":"verificarea structurii pe TRECERI REV2.1 — adnotările roșii se aplică","en":"structural check on wall penetrations — red notes apply"},"STRAP2":{"s":"x","by":"GOLURI PLANȘEU REV2.5"},"COORD":{"s":"x","by":"GOLURI PLANȘEU REV2.5"},"K2IZO":{"s":"x","by":"GOLURI PLANȘEU REV2.5"},"COORD22":{"s":"x","by":"DISTRIBUITOARE REV2.2"},"S01":{"s":"v"},"S03":{"s":"v"},"S02_2010":{"s":"v"},"S02":{"s":"x","by":"S02 export 20.10.2026"},"CIRCULATIE":{"s":"w","ro":"fără revizie nouă","en":"no new revision"},"COEL_P3":{"s":"v"},"COEL_E3":{"s":"v"},"COEL_P2":{"s":"x","by":"COORDONATOR ELECTRICE REV.3"},"COEL_E2":{"s":"x","by":"COORDONATOR ELECTRICE REV.3"},"COEL_P":{"s":"x","by":"COORDONATOR ELECTRICE REV.3"},"COEL_E":{"s":"x","by":"COORDONATOR ELECTRICE REV.3"},"IE02M":{"s":"x","by":"COORDONATOR ELECTRICE REV.3"},"IE03M":{"s":"x","by":"COORDONATOR ELECTRICE REV.3"},"IE02":{"s":"w","ro":"Rev.1 21.09; coordonatorul REV.3 are prioritate — IE REV2 așteptat de la Fhaus","en":"Rev.1; coordinator REV.3 prevails — IE REV2 awaited"},"IE03":{"s":"w","ro":"Rev.1 21.09; coordonatorul REV.3 are prioritate — IE REV2 așteptat de la Fhaus","en":"Rev.1; coordinator REV.3 prevails — IE REV2 awaited"},"IE04":{"s":"w","ro":"Rev.1 21.09; coordonatorul REV.3 are prioritate — IE REV2 așteptat de la Fhaus","en":"Rev.1; coordinator REV.3 prevails — IE REV2 awaited"},"IE05":{"s":"w","ro":"Rev.1 21.09; coordonatorul REV.3 are prioritate — IE REV2 așteptat de la Fhaus","en":"Rev.1; coordinator REV.3 prevails — IE REV2 awaited"},"IE06":{"s":"w","ro":"fără revizie nouă","en":"no new revision"},"IE07":{"s":"w","ro":"fără revizie nouă — bateria PV se decide (obs. REV.3)","en":"no new revision — PV battery pending"}},GR=[{"id":"hvac","ro":"Încălzire, răcire, ventilare","en":"Heating, cooling, ventilation","k":["II01","II02","II03","SCH01","IR01","IR02","VE_PAR","VE_ETAJ"]},{"id":"coord","ro":"Coordonare — goluri, treceri, distribuitoare, trasee","en":"Coordination — openings, penetrations, manifolds, routes","k":["GOLURI25","TRECERI","STRAP0610","DISTR22","TRASEE"]},{"id":"san","ro":"Sanitare și pluviale","en":"Plumbing and rainwater","k":["S01","S02_2010","S03","CIRCULATIE"]},{"id":"el","ro":"Electrice","en":"Electrical","k":["COEL_P3","COEL_E3","IE02","IE03","IE04","IE05","IE06","IE07"]},{"id":"ie08","ro":"Scheme monofilare IE08","en":"Single-line diagrams IE08","k":[],"blk":"g-ie08","wro":"VALABIL — verificate 22.05.2025; IE08 REV2 așteptat de la Fhaus","wen":"CURRENT — checked 22 May 2025; IE08 REV2 awaited"}],INTRO={"ro":"Pentru execuție se folosesc DOAR planșele de aici — ultima revizie a fiecărei planșe. Ultimele: coordonator electrice REV.3 (17.11.2026), goluri planșeu + ventilație REV2.5 (16.10), sanitare S02 (20.10), ventilare V01/V02 (08.10). Verde = valabil; galben = valabil, cu observația scrisă; gri (mai jos, în „Toate planșele”) = înlocuit, nu se folosește. Arhitectura și rezistența sunt pe pagina „Planșe proiect”.","en":"Build ONLY from the drawings in this section — the latest revision of each sheet. Latest: electrical coordinator REV.3 (17 Nov 2026), slab openings + ventilation REV2.5 (16 Oct), plumbing S02 (20 Oct), ventilation V01/V02 (8 Oct). Green = current; amber = current with caveat; grey (below, under “All drawings”) = superseded, do not use. Architecture and structure are on the “Design drawings” page."};
+const L=(r,e)=>'<span class="ro">'+r+'</span><span class="en">'+e+'</span>';
+const figs={};document.querySelectorAll('figure.sheet').forEach(f=>{const b=f.querySelector('[data-img]');if(b)figs[b.dataset.img]=f;});
+function badge(k){const s=ST[k];
+ if(!s)return '<span class="stb stb-n">'+L('NOU — încă neclasificat','NEW — not yet classified')+'</span>';
+ if(s.s==='v')return '<span class="stb stb-v">'+L('VALABIL','CURRENT')+'</span>';
+ if(s.s==='w')return '<span class="stb stb-w">'+L('VALABIL — '+s.ro,'CURRENT — '+s.en)+'</span>';
+ return '<span class="stb stb-x">'+L('ÎNLOCUIT de '+s.by+' — nu se folosește','SUPERSEDED by '+s.by+' — do not use')+'</span>';}
+Object.keys(figs).forEach(k=>{const c=figs[k].querySelector('figcaption');if(c)c.insertAdjacentHTML('afterbegin',badge(k));if(ST[k]&&ST[k].s==='x')figs[k].classList.add('sup');});
+const view=document.querySelector('.view');if(!view)return;
+let h='<div class="block cur" id="in-vigoare"><h2>'+L('Planșe în vigoare','Current drawings')+'</h2><p class="rule">'+L(INTRO.ro,INTRO.en)+'</p>';
+GR.forEach(g=>{h+='<h3 class="curh">'+L(g.ro,g.en)+'</h3><div class="sheets" data-g="'+g.id+'"></div>';});
+const nk=Object.keys(figs).filter(k=>!ST[k]);
+if(nk.length)h+='<h3 class="curh">'+L('Noi — încă neclasificate (de verificat ce înlocuiesc)','New — not yet classified')+'</h3><div class="sheets" data-g="new"></div>';
+h+='</div>';
+const first=view.querySelector('.block');if(first)first.insertAdjacentHTML('afterend',h);else view.insertAdjacentHTML('afterbegin',h);
+const cur=document.getElementById('in-vigoare');
+GR.forEach(g=>{const box=cur.querySelector('[data-g="'+g.id+'"]');
+ (g.k||[]).forEach(k=>{if(figs[k])box.appendChild(figs[k].cloneNode(true));});
+ if(g.blk){const b=document.getElementById(g.blk);const p=b&&b.querySelector('.pages');if(p){box.insertAdjacentHTML('beforebegin','<span class="stb stb-w">'+L(g.wro,g.wen)+'</span>');const c=p.cloneNode(true);box.replaceWith(c);}}});
+if(nk.length){const box=cur.querySelector('[data-g="new"]');nk.forEach(k=>box.appendChild(figs[k].cloneNode(true)));}
+const groups=[...view.querySelectorAll('.block[id^="g"]')];
+if(groups.length){const d=document.createElement('details');d.className='hist';d.id='istoric';
+ const n=Object.keys(figs).length;
+ d.innerHTML='<summary>'+L('Toate planșele, cu istoricul reviziilor ('+n+') — cele gri sunt ÎNLOCUITE și nu se folosesc','All drawings with revision history ('+n+') — greyed ones are SUPERSEDED, do not use')+'</summary>';
+ groups[0].before(d);groups.forEach(g=>d.appendChild(g));}
+const nav=document.querySelector('nav.jump');if(nav)nav.insertAdjacentHTML('afterbegin','<a href="#in-vigoare"><b>'+L('▶ Planșe în vigoare','▶ Current drawings')+'</b></a>');
+function oh(){const id=location.hash.slice(1);if(!id)return;const el=document.getElementById(id);const d=el&&el.closest('details.hist');if(d){d.open=true;el.scrollIntoView();}}
+window.addEventListener('hashchange',oh);setTimeout(oh,0);
+}catch(e){console.log('in-vigoare',e)}})();
+document.querySelectorAll('img[data-k]').forEach(i=>{i.src=IMG[i.dataset.k]});
   const ov=document.getElementById('ov-img'), body=document.getElementById('ov-img-body'), im=document.getElementById('ov-img-el');
   let last=null;
   function close(){ov.hidden=true;document.body.style.overflow='';if(last)last.focus();}

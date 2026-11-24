@@ -46,6 +46,13 @@ h2{font-size:24px;font-weight:600;letter-spacing:.005em}
 h3{font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-2)}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 [hidden]{display:none!important}
+/* in-vigoare v1 22.11.2026 */
+.stb{display:inline-block;font:700 11px/1.25 var(--f-d);letter-spacing:.05em;padding:3px 7px;border-radius:2px;margin:0 0 6px;text-transform:uppercase}
+.stb-v{background:var(--ok-bg);color:var(--ok)}.stb-w{background:var(--warn-bg);color:var(--warn)}.stb-x{background:var(--sunk);color:var(--ink-2)}.stb-n{background:var(--crit-bg);color:var(--crit)}
+figure.sheet.sup img{filter:grayscale(1);opacity:.5}
+.cur{border:2px solid var(--ok)!important}.cur .curh{margin:22px 0 10px}.cur .rule{background:var(--ok-bg);color:var(--ok);padding:10px 12px;font-weight:600;margin:10px 0 4px}
+details.hist{margin:30px 0}details.hist>summary{cursor:pointer;font:600 17px/1.35 var(--f-d);padding:14px 16px;background:var(--sunk);border:1px solid var(--rule);list-style:none}
+details.hist>summary::before{content:"▸ "}details.hist[open]>summary::before{content:"▾ "}
 
 /* title block */
 .band{background:var(--band);color:var(--on-band);padding-block:22px 16px}
@@ -442,7 +449,39 @@ td{padding:9px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
   let saved=null;try{saved=localStorage.getItem('lsh-lang')}catch(e){}
   const nav=(navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||'']).map(x=>String(x).toLowerCase());
   setLang(saved==='ro'||saved==='en'?saved:(nav.some(x=>x.startsWith('ro'))?'ro':'en'),false);
-  document.querySelectorAll('img[data-k]').forEach(i=>{i.src=IMG[i.dataset.k]});
+  /* IN-VIGOARE: lista ST se actualizează la fiecare planșă nouă */
+(function(){try{
+const ST={"A01_1018":{"s":"v"},"A01":{"s":"x","by":"A.01 rev.20261018"},"A02_1018":{"s":"v"},"A02":{"s":"x","by":"A.02 rev.20261018"},"A03_1018":{"s":"v"},"A03":{"s":"x","by":"A.03 rev.20261018"},"A04_1018":{"s":"v"},"A04":{"s":"x","by":"A.04 rev.20261018"},"A05_1018":{"s":"v"},"A05":{"s":"x","by":"A.05 rev.20261018"},"A06_1018":{"s":"v"},"A06":{"s":"x","by":"A.06 rev.20261018"},"A07_1018":{"s":"v"},"A07":{"s":"x","by":"A.07 rev.20261018"},"A08_1018":{"s":"v"},"A08":{"s":"x","by":"A.08 rev.20261018"},"A09_1018":{"s":"v"},"A09":{"s":"x","by":"A.09 rev.20261018"},"A10_1018":{"s":"v"},"A10":{"s":"x","by":"A.10 rev.20261018"},"A11_1018":{"s":"v"},"A11":{"s":"x","by":"A.11 rev.20261018"},"A12_1018":{"s":"v"},"A12":{"s":"x","by":"A.12 rev.20261018"},"A13_1018":{"s":"v"},"A13":{"s":"x","by":"A.13 rev.20261018"},"A14_1018":{"s":"v"},"A14":{"s":"x","by":"A.14 rev.20261018"},"A15_1018":{"s":"v"},"A15":{"s":"x","by":"A.15 rev.20261018"},"A09a_1018":{"s":"v"},"A11a_1018":{"s":"v"},"A06_zon":{"s":"x","by":"A.06 rev.20261018"},"A04_2026":{"s":"x","by":"A.04 rev.20261018"},"A06_2909":{"s":"x","by":"A.06 rev.20261018"},"SEC_2909":{"s":"x","by":"secțiunile A.07–A.11a rev.20261018"},"A16":{"s":"w","ro":"DTAC 2024, nerevizuit (setul P.Th. nu are împrejmuire)","en":"2024 permit set, not revised"},"DET_JGH":{"s":"v"},"AD01":{"s":"w","ro":"detaliile băilor 19.08 + deciziile din 19.10 (au prioritate)","en":"bathroom details 19 Aug + 19 Oct decisions prevail"},"AD02":{"s":"w","ro":"detaliile băilor 19.08 + deciziile din 19.10 (au prioritate)","en":"bathroom details 19 Aug + 19 Oct decisions prevail"},"AD03":{"s":"w","ro":"detaliile băilor 19.08 + deciziile din 19.10 (au prioritate)","en":"bathroom details 19 Aug + 19 Oct decisions prevail"},"AD04":{"s":"w","ro":"detaliile băilor 19.08 + deciziile din 19.10 (au prioritate)","en":"bathroom details 19 Aug + 19 Oct decisions prevail"},"AD05":{"s":"w","ro":"detaliile băilor 19.08 + deciziile din 19.10 (au prioritate)","en":"bathroom details 19 Aug + 19 Oct decisions prevail"},"R01_r2":{"s":"v"},"R02_r2":{"s":"v"},"R03_1":{"s":"v"},"R04_r3":{"s":"v"},"R0401":{"s":"v"},"R05_r5":{"s":"v"},"R06_r4":{"s":"v"},"R07_r4":{"s":"v"},"R08_r1":{"s":"v"},"R09_r1":{"s":"v"},"R10_r2":{"s":"v"},"R11_r2":{"s":"v"},"R12_r2":{"s":"v"},"R13_r1":{"s":"v"},"R03":{"s":"w","ro":"PT 2024 — tipul scării NEDECIS (beton sau metalică); valabilă doar dacă rămâne scara de beton, împreună cu R.03-1","en":"2024 design — stair type NOT decided (concrete or steel); valid only if the concrete stair stays, with R.03-1"},"R14":{"s":"x","by":"R.10-Rev.2 (căpriori GL24h 10×36)"},"R15":{"s":"w","ro":"PT 2024, nerevizuit","en":"2024 design, not revised"},"R01":{"s":"x","by":"R.01-Rev.2"},"R02":{"s":"x","by":"R.02-Rev.2"},"R04":{"s":"x","by":"R.04-Rev.3 + R.0401"},"R05":{"s":"x","by":"R.05-Rev.5"},"R06":{"s":"x","by":"R.06-Rev.4"},"R07":{"s":"x","by":"R.07-Rev.4"},"R08":{"s":"x","by":"R.08-Rev.1"},"R01_r1":{"s":"x","by":"R.01-Rev.2"},"R02_r1":{"s":"x","by":"R.02-Rev.2"},"R04_r1":{"s":"x","by":"R.04-Rev.3 + R.0401"},"PT_com":{"s":"x","by":"R.01-Rev.2 (observații de șantier 2025)"},"R05_r2t":{"s":"x","by":"R.05-Rev.5 + goluri REV2.5 (instalații)"}},GR=[{"id":"arh","ro":"Arhitectură — P.Th. rev.20261018 (21.10.2026) + detalii","en":"Architecture — P.Th. rev.20261018 + details","k":["A01_1018","A02_1018","A03_1018","A04_1018","A05_1018","A06_1018","A07_1018","A08_1018","A09_1018","A09a_1018","A10_1018","A11_1018","A11a_1018","A12_1018","A13_1018","A14_1018","A15_1018","DET_JGH","AD01","AD02","AD03","AD04","AD05","A16"]},{"id":"rez","ro":"Rezistență — set final CSC 21.10.2026 (cartușe 20261018)","en":"Structure — final CSC set 21 Oct 2026","k":["R01_r2","R02_r2","R03_1","R03","R04_r3","R0401","R05_r5","R06_r4","R07_r4","R08_r1","R09_r1","R10_r2","R11_r2","R12_r2","R13_r1","R15"]}],INTRO={"ro":"Pentru execuție se folosesc DOAR planșele de aici — ultima revizie a fiecărei planșe. Ultimele seturi: arhitectură P.Th. rev.20261018 și rezistență „revizii finale” CSC, ambele primite pe 21.10.2026. Verde = valabil; galben = valabil, cu observația scrisă; gri (mai jos, în „Toate planșele”) = înlocuit, nu se folosește. Instalațiile sunt pe pagina „Planșe instalații”.","en":"Build ONLY from the drawings in this section — the latest revision of each sheet. Latest sets: architecture P.Th. rev.20261018 and CSC structural “final revisions”, both received 21 Oct 2026. Green = current; amber = current with the stated caveat; grey (below, under “All drawings”) = superseded, do not use. Services are on the “Services drawings” page."};
+const L=(r,e)=>'<span class="ro">'+r+'</span><span class="en">'+e+'</span>';
+const figs={};document.querySelectorAll('figure.sheet').forEach(f=>{const b=f.querySelector('[data-img]');if(b)figs[b.dataset.img]=f;});
+function badge(k){const s=ST[k];
+ if(!s)return '<span class="stb stb-n">'+L('NOU — încă neclasificat','NEW — not yet classified')+'</span>';
+ if(s.s==='v')return '<span class="stb stb-v">'+L('VALABIL','CURRENT')+'</span>';
+ if(s.s==='w')return '<span class="stb stb-w">'+L('VALABIL — '+s.ro,'CURRENT — '+s.en)+'</span>';
+ return '<span class="stb stb-x">'+L('ÎNLOCUIT de '+s.by+' — nu se folosește','SUPERSEDED by '+s.by+' — do not use')+'</span>';}
+Object.keys(figs).forEach(k=>{const c=figs[k].querySelector('figcaption');if(c)c.insertAdjacentHTML('afterbegin',badge(k));if(ST[k]&&ST[k].s==='x')figs[k].classList.add('sup');});
+const view=document.querySelector('.view');if(!view)return;
+let h='<div class="block cur" id="in-vigoare"><h2>'+L('Planșe în vigoare','Current drawings')+'</h2><p class="rule">'+L(INTRO.ro,INTRO.en)+'</p>';
+GR.forEach(g=>{h+='<h3 class="curh">'+L(g.ro,g.en)+'</h3><div class="sheets" data-g="'+g.id+'"></div>';});
+const nk=Object.keys(figs).filter(k=>!ST[k]);
+if(nk.length)h+='<h3 class="curh">'+L('Noi — încă neclasificate (de verificat ce înlocuiesc)','New — not yet classified')+'</h3><div class="sheets" data-g="new"></div>';
+h+='</div>';
+const first=view.querySelector('.block');if(first)first.insertAdjacentHTML('afterend',h);else view.insertAdjacentHTML('afterbegin',h);
+const cur=document.getElementById('in-vigoare');
+GR.forEach(g=>{const box=cur.querySelector('[data-g="'+g.id+'"]');
+ (g.k||[]).forEach(k=>{if(figs[k])box.appendChild(figs[k].cloneNode(true));});
+ if(g.blk){const b=document.getElementById(g.blk);const p=b&&b.querySelector('.pages');if(p){box.insertAdjacentHTML('beforebegin','<span class="stb stb-w">'+L(g.wro,g.wen)+'</span>');const c=p.cloneNode(true);box.replaceWith(c);}}});
+if(nk.length){const box=cur.querySelector('[data-g="new"]');nk.forEach(k=>box.appendChild(figs[k].cloneNode(true)));}
+const groups=[...view.querySelectorAll('.block[id^="g"]')];
+if(groups.length){const d=document.createElement('details');d.className='hist';d.id='istoric';
+ const n=Object.keys(figs).length;
+ d.innerHTML='<summary>'+L('Toate planșele, cu istoricul reviziilor ('+n+') — cele gri sunt ÎNLOCUITE și nu se folosesc','All drawings with revision history ('+n+') — greyed ones are SUPERSEDED, do not use')+'</summary>';
+ groups[0].before(d);groups.forEach(g=>d.appendChild(g));}
+const nav=document.querySelector('nav.jump');if(nav)nav.insertAdjacentHTML('afterbegin','<a href="#in-vigoare"><b>'+L('▶ Planșe în vigoare','▶ Current drawings')+'</b></a>');
+function oh(){const id=location.hash.slice(1);if(!id)return;const el=document.getElementById(id);const d=el&&el.closest('details.hist');if(d){d.open=true;el.scrollIntoView();}}
+window.addEventListener('hashchange',oh);setTimeout(oh,0);
+}catch(e){console.log('in-vigoare',e)}})();
+document.querySelectorAll('img[data-k]').forEach(i=>{i.src=IMG[i.dataset.k]});
   const ov=document.getElementById('ov-img'), body=document.getElementById('ov-img-body'), im=document.getElementById('ov-img-el');
   let last=null;
   function close(){ov.hidden=true;document.body.style.overflow='';if(last)last.focus();}
